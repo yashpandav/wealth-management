@@ -55,6 +55,10 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
+# Uploads volume mount point. Must exist and be owned by nextjs in the image,
+# otherwise Docker creates it root-owned and file uploads fail with EACCES.
+RUN mkdir -p /app/public/uploads && chown nextjs:nodejs /app/public/uploads
+
 USER nextjs
 
 EXPOSE 3000
