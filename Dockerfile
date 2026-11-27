@@ -10,7 +10,10 @@ COPY prisma ./prisma
 
 ENV DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy
 
-RUN HUSKY=0 pnpm install --frozen-lockfile
+# --prod=false: install devDependencies (typescript, tailwindcss, postcss) even if
+# the build platform injects NODE_ENV=production. Without typescript, Next.js
+# ignores tsconfig "paths" and every "@/..." import fails to resolve.
+RUN HUSKY=0 pnpm install --frozen-lockfile --prod=false
 
 
 # Stage 2 - Build
